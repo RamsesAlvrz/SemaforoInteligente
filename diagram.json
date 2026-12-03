@@ -1,0 +1,97 @@
+
+{
+  "version": 1,
+  "author": "Grupo 10",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "wokwi-esp32-devkit-v1",
+      "id": "esp",
+      "top": 0,
+      "left": 0,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-led",
+      "id": "ledRojo",
+      "top": -80,
+      "left": 220,
+      "attrs": { "color": "red" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "ledAmarillo",
+      "top": 0,
+      "left": 220,
+      "attrs": { "color": "yellow" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "ledVerde",
+      "top": 80,
+      "left": 220,
+      "attrs": { "color": "green" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": -35,
+      "left": 130,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r2",
+      "top": 45,
+      "left": 130,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r3",
+      "top": 125,
+      "left": 130,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btnPeaton",
+      "top": 220,
+      "left": 120,
+      "attrs": {
+        "color": "green",
+        "label": "PEATON"
+      }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btnCancelar",
+      "top": 220,
+      "left": 260,
+      "attrs": {
+        "color": "red",
+        "label": "CANCELAR"
+      }
+    }
+  ],
+  "connections": [
+    ["esp:D25", "r1:1", "red", []],
+    ["r1:2", "ledRojo:A", "red", []],
+    ["ledRojo:C", "esp:GND.1", "black", []],
+
+    ["esp:D26", "r2:1", "orange", []],
+    ["r2:2", "ledAmarillo:A", "orange", []],
+    ["ledAmarillo:C", "esp:GND.1", "black", []],
+
+    ["esp:D27", "r3:1", "green", []],
+    ["r3:2", "ledVerde:A", "green", []],
+    ["ledVerde:C", "esp:GND.1", "black", []],
+
+    ["esp:D18", "btnPeaton:1.l", "blue", []],
+    ["btnPeaton:2.l", "esp:GND.2", "black", []],
+
+    ["esp:D19", "btnCancelar:1.l", "purple", []],
+    ["btnCancelar:2.l", "esp:GND.2", "black", []]
+  ],
+  "dependencies": {}
+}
